@@ -142,6 +142,8 @@ uv run ruff check
 uv run mypy
 ```
 
+These checks also run automatically on every push to `main` via `.github/workflows/ci.yml`.
+
 ## Configuration reference
 
 Settings are defined in `src/personal_assistant/config.py` via `pydantic-settings` and read from environment variables (with the `ASSISTANT_` prefix) and an optional `.env` file.
@@ -158,6 +160,9 @@ Settings are defined in `src/personal_assistant/config.py` via `pydantic-setting
 
 ```text
 personal-assistant/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                         # CI workflow running pytest, ruff, and mypy on push to main
 ├── .gitattributes                         # Enforces LF line endings
 ├── .gitignore                             # Ignores .venv, .env, secrets/, scratch/, data/, build artifacts
 ├── .python-version                        # Pins Python 3.12
